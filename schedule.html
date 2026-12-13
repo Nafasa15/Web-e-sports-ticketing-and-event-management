@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Pertandingan | RATU ARENA E-Sport</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <!-- Semantic HTML -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">RATU<span>ARENA</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="schedule.html">Jadwal Pertandingan</a></li>
+          <li><a href="participants.html">Daftar Peserta</a></li>
+          <li><a href="winners.html">Pemenang</a></li>
+          <li><a href="register.html" class="btn-nav">Daftar / Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- Semantic HTML -->
+  <main class="section">
+    <div class="container">
+      <header class="section-header">
+        <h2>Jadwal & Bagan Pertandingan</h2>
+        <p>Daftar match terjadwal tanding, babak, dan status pertandingan tiap divisi e-sport.</p>
+      </header>
+
+      <div class="schedule-banner-wrap">
+        <img src="../images/Jadwal.png" alt="Jadwal Pertandingan Ratu Arena" class="schedule-banner-img">
+      </div>
+
+      <!-- Panel Filter Game & Status -->
+      <section class="filter-bar">
+        <div class="filter-group" id="gameFilterGroup">
+          <button class="filter-btn active" data-game="ALL">Semua Game</button>
+          <button class="filter-btn" data-game="Mobile Legends: Bang Bang">MLBB</button>
+          <button class="filter-btn" data-game="VALORANT">VALORANT</button>
+          <button class="filter-btn" data-game="PUBG Mobile">PUBG Mobile</button>
+        </div>
+
+        <div class="filter-select-wrap">
+        <label for="statusFilter">Status:</label>
+        <select id="statusFilter" class="form-control">
+        <option value="ALL">Semua Status</option>
+        <option value="LIVE">Sedang Berlangsung (Live)</option>
+        <option value="Akan Datang">Akan Datang</option>
+        <option value="Selesai">Selesai</option>
+  </select>
+</div>
+
+      <!-- Container Daftar Jadwal -->
+      <section id="scheduleContainer" class="schedule-grid">
+        <!-- Dirender oleh JavaScript -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Semantic HTML -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 RATU ARENA E-Sport Management. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="footer-sub">Waktu pertandingan dalam Zona Waktu Indonesia Barat (WIB).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tournament-engine.js"></script>
+  <script src="schedule.js"></script>
+
+<script>
+  $(function () {
+    const selectorCard = ".match-card, .schedule-card, .bracket-card";
+
+    // Highlight & angkat tipis card saat kursor masuk
+    $(document).on("mouseenter", selectorCard, function () {
+      const $card = $(this);
+      // Cegah animasi ganda jika elemen pembungkus juga cocok dengan cardSelector
+      if ($card.find(selectorCard).length) return;
+
+      $card.addClass("jq-card-selected").stop(true, true).fadeTo(120, 1);
+    });
+
+    // Kembalikan ke posisi semula saat kursor keluar
+    $(document).on("mouseleave", selectorCard, function () {
+      $(this).removeClass("jq-card-selected");
+    });
+  });
+</script>
+
+</script>
+</body>
+</html>

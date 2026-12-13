@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RATU ARENA 2026 | Turnamen E-Sport & Ticket Management</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <!-- Semantic HTML -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">RATU<span>ARENA</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="schedule.html">Jadwal Pertandingan</a></li>
+          <li><a href="participants.html">Daftar Peserta</a></li>
+          <li><a href="winners.html">Pemenang</a></li>
+          <li><a href="register.html" class="btn-nav">Daftar / Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Semantic HTML -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge">OFFICIAL E-SPORT CHAMPIONSHIP 2026</span>
+        <h1>RATU ARENA: THE LEGEND OF RANN</h1>
+        <p>Tunjukkan strategi terbaik tim kamu atau amankan tiket penonton VIP sekarang. Total hadiah puluhan juta rupiah menanti para juara!</p>
+        
+        <div class="arena-banner-wrap">
+        <img src="../images/Arena.png" alt="Suasana panggung utama turnamen esports Ratu Arena" class="arena-banner-img">
+        </div>
+        
+
+        <!-- Countdown Timer (Fitur JS Function & DOM) -->
+        <div class="countdown-box" id="countdown">
+          <div class="time-item"><span id="days">00</span><small>Hari</small></div>
+          <div class="time-item"><span id="hours">00</span><small>Jam</small></div>
+          <div class="time-item"><span id="minutes">00</span><small>Menit</small></div>
+          <div class="time-item"><span id="seconds">00</span><small>Detik</small></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary">Daftar Tim Sekarang</a>
+          <a href="schedule.html" class="btn btn-outline">Lihat Jadwal Match</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic HTML -->
+    <!-- Info Kategori Game & Kuota Slot (Dinamis dari JS Object & LocalStorage) -->
+    <section class="section" id="games">
+      <div class="container">
+        <header class="section-header">
+          <h2>Divisi Pertandingan & Sisa Slot</h2>
+          <p>Pilih divisi game tim kamu. Kuota slot diperbarui secara otomatis berdasarkan pendaftaran.</p>
+        </header>
+
+        <div class="grid-3" id="gameCardsContainer">
+          <!-- Dirender via JavaScript (Object + Looping) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Informasi Tiket Penonton & Venue -->
+    <section class="section bg-alt" id="tickets">
+      <div class="container">
+        <header class="section-header">
+          <h2>Kategori Tiket & Pendaftaran</h2>
+          <p>Dukung tim favoritmu langsung dari arena utama atau daftarkan tim untuk bertanding.</p>
+        </header>
+
+        <div class="kategori_tiket">
+        <img src="../images/kategori_tiket.png" alt="Suasana panggung utama turnamen esports Ratu Arena" class="kategori_tiket_img">
+        </div>
+        
+        <div class="grid-3">
+          <article class="card ticket-card">
+            <h3>Reguler Spectator</h3>
+            <p class="price">Rp 40.000 <span>/ hari</span></p>
+            <ul class="feature-list">
+              <li>Akses tribun penonton umum</li>
+              <li>Wristband resmi acara</li>
+              <li>Akses area booth & merchandise</li>
+            </ul>
+            <a href="register.html?type=spectator" class="btn btn-outline btn-block">Pesan Tiket Reguler</a>
+          </article>
+
+          <article class="card ticket-card featured">
+            <span class="tag-popular">Paling Populer</span>
+            <h3>Team Registration</h3>
+            <p class="price">Rp 500.000 <span>/ tim</span></p>
+            <ul class="feature-list">
+              <li>Slot resmi turnamen (5 Inti + 1 Cadangan)</li>
+              <li>Sertifikat e-sport & ID Card pemain</li>
+              <li>Kesempatan memperebutkan Prize Pool</li>
+            </ul>
+            <a href="register.html?type=team" class="btn btn-primary btn-block">Daftarkan Tim</a>
+          </article>
+
+          <article class="card ticket-card">
+            <h3>VIP Pass + Merch</h3>
+            <p class="price">Rp 100.000 <span>/ hari</span></p>
+            <ul class="feature-list">
+              <li>Kursi barisan depan panggung utama</li>
+              <li>Exclusive Lanyard & Jersey Pin</li>
+              <li>Sesi foto bersama pro-player tamu</li>
+            </ul>
+            <a href="register.html?type=vip" class="btn btn-outline btn-block">Pesan Tiket VIP</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Semantic HTML -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 RATU ARENA E-Sport Management. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="footer-sub">Lokasi Venue: Hall Utama Convention Center | Kontak: panitia@ratuarena.id</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script> // jQuery untuk efek animasi & interaksi di index.html
+  $(function () {
+    // Efek muncul halus pada section & card utama di index.html
+    $("main section, .division-card, .feature-card, .card").hide().fadeIn(350);
+
+    // Highlight card ketika diklik
+    $(".division-card, .feature-card, .card").on("click", function () {
+      $(this).addClass("is-selected").siblings().removeClass("is-selected");
+    });
+
+  /* JQuery untuk efek buka-tutup #navMenu yang halus */
+  $(function () {
+    $("#menuToggle").on("click", function () {
+      $("#navMenu").stop(true, true).slideToggle(200);
+      $(this).toggleClass("is-open");
+    });
+
+    $("#navMenu a").on("click", function () {
+      if (window.innerWidth <= 768 && $("#navMenu").is(":visible")) {
+        $("#navMenu").slideUp(200);
+        $("#menuToggle").removeClass("is-open");
+      }
+    });
+  });
+
+  });
+</script>
+</body>
+</html>

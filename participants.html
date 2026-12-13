@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Peserta | RATU ARENA E-Sport</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    .panitia-mode-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 107, 157, 0.55);
+      background: rgba(255, 107, 157, 0.12);
+      font-size: 0.92rem;
+    }
+    .panitia-mode-bar.is-active {
+      display: flex;
+    }
+    .btn-hapus-tim-panitia {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 107, 157, 0.6);
+      background: rgba(255, 107, 157, 0.16);
+      color: #ff9ebb;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-hapus-tim-panitia:hover {
+      background: rgba(255, 107, 157, 0.3);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+   <!-- Semantic HTML -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">RATU<span>ARENA</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="schedule.html">Jadwal Pertandingan</a></li>
+          <li><a href="participants.html">Daftar Peserta</a></li>
+          <li><a href="winners.html">Pemenang</a></li>
+          <li><a href="register.html" class="btn-nav">Daftar / Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- Semantic HTML -->
+  <main class="section">
+    <div class="container">
+      <header class="section-header">
+        <h2>Daftar Tim & Peserta Terdaftar</h2>
+        <p>Cari nama tim, kapten, atau divisi game, lalu klik "Lihat Roster" untuk mengecek anggota tim.</p>
+      </header>
+
+      <div class="participants-banner-wrap">
+      <img src="../images/daftar tim.png" alt="Daftar Tim & Peserta Terdaftar Ratu Arena" class="participants-banner-img">
+      </div>
+
+      <!-- Status Mode Panitia -->
+      <div id="panitiaModeBanner" class="panitia-mode-bar" role="status">
+        <span><strong>Mode Panitia Aktif:</strong> Tombol hapus tim tersedia di setiap kartu peserta.</span>
+        <button type="button" id="keluarModePanitiaBtn" class="btn btn-outline">Keluar Mode Panitia</button>
+      </div>
+
+      <!-- Toolbar Pencarian & Filter (jQuery) -->
+      <section class="participant-toolbar">
+        <input
+          type="text"
+          id="searchTeamInput"
+          class="form-control search-input"
+          placeholder="Cari nama tim, kapten, atau game (contoh: Dayak, Sunda, MLBB)..."
+        >
+        <div class="participant-summary" id="teamCountSummary">
+          Total Tim: 0
+        </div>
+      </section>
+
+      <!-- Daftar Kartu Peserta -->
+      <section id="participantsContainer" class="grid-3">
+        <!-- Dirender oleh JavaScript dari localStorage -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Semantic HTML -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 RATU ARENA E-Sport Management. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="footer-sub">Data peserta tersinkronisasi otomatis dengan penyimpanan browser (localStorage).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    $(function () {
+      const AUTH_KEY = "ratu_arena_panitia_auth";
+      const TEAMS_KEY = "esport_teams";
+
+      function isModePanitiaAktif() {
+        return sessionStorage.getItem(AUTH_KEY) === "true";
+      }
+
+      function syncTombolHapusPanitia() {
+        const aktif = isModePanitiaAktif();
+        $("#panitiaModeBanner").toggleClass("is-active", aktif);
+
+        $("#participantsContainer > *").each(function () {
+          const $card = $(this);
+          const $existingBtn = $card.find(".btn-hapus-tim-panitia");
+
+          if (!aktif) {
+            $existingBtn.remove();
+            return;
+          }
+
+          if ($existingBtn.length === 0) {
+            const teamId =
+              $card.attr("data-team-id") ||
+              $card.attr("data-id") ||
+              $card.find("[data-team-id], [data-id]").first().attr("data-team-id") ||
+              $card.find("[data-team-id], [data-id]").first().attr("data-id") ||
+              "";
+            const teamName =
+              $card.attr("data-team-name") ||
+              $card.find("h3, h4, .team-name").first().text().trim() ||
+              "Tim";
+
+            const $btn = $("<button>", {
+              type: "button",
+              class: "btn-hapus-tim-panitia",
+              "data-team-id": teamId,
+              "data-team-name": teamName,
+              text: "Hapus Tim"
+            });
+
+            $card.append($btn);
+          }
+        });
+      }
+
+      function hapusTimDariStorage(teamId, teamName) {
+        try {
+          const raw = localStorage.getItem(TEAMS_KEY);
+          if (!raw) return false;
+
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return false;
+
+          const targetName = String(teamName || "").trim().toLowerCase();
+          const targetId = String(teamId || "").trim();
+
+          const filtered = parsed.filter(function (team) {
+            if (!team || typeof team !== "object") return true;
+
+            const itemId = String(team.id ?? team.teamId ?? "").trim();
+            const itemName = String(
+              team.namaTim ?? team.teamName ?? team.name ?? ""
+            ).trim().toLowerCase();
+
+            const cocokId = targetId && itemId && itemId === targetId;
+            const cocokNama = targetName && itemName && itemName === targetName;
+
+            return !(cocokId || cocokNama);
+          });
+
+          localStorage.setItem(TEAMS_KEY, JSON.stringify(filtered));
+          return filtered.length !== parsed.length;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      $("#keluarModePanitiaBtn").on("click", function () {
+        sessionStorage.removeItem(AUTH_KEY);
+        syncTombolHapusPanitia();
+      });
+
+      $(document).on("click", ".btn-hapus-tim-panitia", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (!isModePanitiaAktif()) {
+          syncTombolHapusPanitia();
+          return;
+        }
+
+        const $btn = $(this);
+        const $card = $btn.closest("#participantsContainer > *");
+        const teamId = $btn.attr("data-team-id") || "";
+        const teamName =
+          $btn.attr("data-team-name") ||
+          $card.find("h3, h4, .team-name").first().text().trim() ||
+          "Tim";
+
+        const yakin = window.confirm(`Hapus tim "${teamName}" dari daftar peserta?`);
+        if (!yakin) return;
+
+        hapusTimDariStorage(teamId, teamName);
+
+        $card.fadeOut(160, function () {
+          $(this).remove();
+          if (typeof window.renderParticipants === "function") {
+            window.renderParticipants();
+            syncTombolHapusPanitia();
+          } else {
+            window.location.reload();
+          }
+        });
+      });
+
+      syncTombolHapusPanitia();
+
+      const containerEl = document.getElementById("participantsContainer");
+      if (containerEl && typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(function () {
+          syncTombolHapusPanitia();
+        });
+        observer.observe(containerEl, { childList: true, subtree: false });
+      }
+    });
+  </script>
+</body>
+</html>

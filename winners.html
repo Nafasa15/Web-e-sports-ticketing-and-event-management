@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Pemenang - Ratu Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <!-- Header & Navigasi -->
+  <!-- Semantic HTML -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">RATU<span>ARENA</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="schedule.html">Jadwal Pertandingan</a></li>
+          <li><a href="participants.html">Daftar Peserta</a></li>
+          <li><a href="winners.html">Pemenang</a></li>
+          <li><a href="register.html" class="btn-nav">Daftar / Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Semantic HTML -->
+  <main class="winners-wrap">
+    <div class="winners-header">
+      <div>
+        <h1>Papan Pemenang &amp; Antrean Lanjutan</h1>
+        <p class="muted">Tim yang menang pada tiap ronde tampil di sini untuk menunggu jadwal lanjutan menuju final.</p>
+
+    <div class="category-tabs" id="categoryTabs">
+      <button type="button" class="cat-btn active" data-cat="ALL">Semua Kategori</button>
+      <button type="button" class="cat-btn" data-cat="MLBB">MLBB</button>
+      <button type="button" class="cat-btn" data-cat="VALORANT">VALORANT</button>
+      <button type="button" class="cat-btn" data-cat="PUBG">PUBG</button>
+    </div>
+
+    <div id="winnersContainer"></div>
+  </main>
+
+  <!-- Semantic HTML -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 RATU ARENA E-Sport Management. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="footer-sub">Waktu pertandingan dalam Zona Waktu Indonesia Barat (WIB).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tournament-engine.js"></script>
+  <script src="winners.js"></script>
+</body>
+</html>

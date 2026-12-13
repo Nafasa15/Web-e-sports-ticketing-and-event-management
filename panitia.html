@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Panitia - Ratu Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container" style="max-width: 540px; margin: 3rem auto;">
+    <!-- Box Login -->
+    <section id="loginSection" class="card">
+      <h2>Login Panitia</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">
+        Masuk menggunakan akun panitia untuk mengelola turnamen.
+      </p>
+      <form id="panitiaLoginForm">
+        <div style="margin-bottom: 0.8rem;">
+          <label for="panitiaUser">Username Panitia</label>
+          <input type="text" id="panitiaUser" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;" />
+        </div>
+        <div style="margin-bottom: 1rem;">
+          <label for="panitiaPass">Password</label>
+          <input type="password" id="panitiaPass" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+      <p id="loginError" style="color: #ff5c8a; margin-top: 0.75rem; display: none;"></p>
+    </section>
+
+    <!-- Panel Kontrol Setelah Login -->
+    <section id="dashboardSection" class="card" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Kontrol Turnamen</h2>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </div>
+
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">
+        Mulai ulang turnamen untuk periode/batch baru
+      </p>
+
+      <div id="daftarHapusTimPanitia"></div>
+
+      <div style="margin-bottom: 1rem;">
+        <label for="newStartDate">Tanggal Mulai Pertandingan Baru (Jam 13:00 WIB)</label>
+        <input type="date" id="newStartDate" required style="width: 100%; padding: 0.6rem; margin-top: 0.3rem;" />
+      </div>
+
+      <button id="resetTournamentBtn" class="btn btn-primary btn-block">
+        Mulai Pertandingan Baru
+      </button>
+      <p id="resetStatus" style="margin-top: 0.75rem; color: #7ef9c0;"></p>
+    </section>
+  </main>
+
+  <script src="panitia.js"></script>
+</body>
+</html>

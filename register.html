@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi & Tiket | RATU ARENA E-Sport</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <!-- Semantic HTML -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">RATU<span>ARENA</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">&#9776;</button>
+      <nav id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Beranda</a></li>
+          <li><a href="schedule.html">Jadwal Pertandingan</a></li>
+          <li><a href="participants.html">Daftar Peserta</a></li>
+          <li><a href="winners.html">Pemenang</a></li>
+          <li><a href="register.html" class="btn-nav">Daftar / Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Semantic HTML -->
+  <main class="section">
+    <div class="container register-container">
+      <header class="section-header">
+        <h2>Registrasi Tim & Pemesanan Tiket</h2>
+        <p>Daftarkan tim kompetisi kamu untuk masuk ke daftar peserta atau pesan tiket nonton turnamen.</p>
+      </header>
+
+      <div class="register-banner-wrap">
+      <img src="../images/tiket_arena.jpeg" alt="Registrasi Tim dan Pemesanan Tiket Ratu Arena" class="register-banner-img">
+      </div>
+
+      <!-- Switch Mode Tab -->
+      <div class="reg-tabs" role="tablist">
+        <button type="button" class="reg-tab-btn active" data-target="#teamFormPanel">
+          Daftar Tim Lomba
+        </button>
+        <button type="button" class="reg-tab-btn" data-target="#ticketFormPanel">
+          Pesan Tiket Penonton
+        </button>
+      </div>
+
+      <!-- Notifikasi Sukses / Error -->
+      <div id="regFeedback" class="feedback-box" style="display: none;"></div>
+
+      <!-- Panel 1: Form Pendaftaran Tim -->
+      <section id="teamFormPanel" class="card form-card reg-panel">
+        <h3>Form Pendaftaran Tim Turnamen</h3>
+        <p class="form-desc">Pastikan seluruh data tim dan anggota roster terisi dengan benar.</p>
+
+        <div class="ticket-total-box" style="margin-bottom: 1.25rem;">
+          <span>Biaya Registrasi Tim</span>
+          <strong>Rp 500.000 / tim</strong>
+        </div>
+
+        <form id="teamRegisterForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="teamNameInput">Nama Tim *</label>
+              <input
+                type="text"
+                id="teamNameInput"
+                class="form-control"
+                placeholder="Contoh: DAYAK SAVAGE"
+              >
+              <small class="error-text" id="errTeamName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="teamGameSelect">Divisi Game *</label>
+              <select id="teamGameSelect" class="form-control">
+                <option value="">-- Pilih Divisi Game --</option>
+                <option value="Mobile Legends: Bang Bang">Mobile Legends: Bang Bang</option>
+                <option value="VALORANT">VALORANT</option>
+                <option value="PUBG Mobile">PUBG Mobile</option>
+              </select>
+              <small class="error-text" id="errTeamGame"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="captainInput">Nama Kapten Tim *</label>
+              <input
+                type="text"
+                id="captainInput"
+                class="form-control"
+                placeholder="Nama lengkap kapten"
+              >
+              <small class="error-text" id="errCaptain"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactInput">Nomor WhatsApp / Kontak *</label>
+              <input
+                type="text"
+                id="contactInput"
+                class="form-control"
+                placeholder="Contoh: 081234567890"
+              >
+              <small class="error-text" id="errContact"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="membersInput">Daftar Anggota Roster (pisahkan dengan koma) *</label>
+            <textarea
+              id="membersInput"
+              class="form-control"
+              rows="3"
+              placeholder="Contoh: Raka (Jungler), Dimas (EXP), Fajar (Mid), Naufal (Gold), Gilang (Roam)"
+            ></textarea>
+            <small id="rosterRuleInfo" style="display: block; color: var(--text-muted); margin-top: 0.3rem;">
+            Pilih divisi game untuk melihat ketentuan jumlah anggota.
+            </small>
+            <small class="error-text" id="errMembers"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Daftarkan Tim Sekarang</button>
+
+          <!-- Riwayat Tim Tersimpan -->
+        <div class="ticket-history-box">
+          <h4>Tim Terdaftar di Perangkat Ini</h4>
+          <div id="teamHistoryList" class="ticket-history-list">
+            <p class="empty-note">Belum ada tim baru yang didaftarkan di perangkat ini.</p>
+          </div>
+        </div>
+        </form>
+      </section>
+
+      <!-- Panel 2: Form Pemesanan Tiket Penonton -->
+      <section id="ticketFormPanel" class="card form-card reg-panel" style="display: none;">
+        <h3>Form Pemesanan Tiket Penonton</h3>
+        <p class="form-desc">Pilih kategori dan jumlah tiket untuk menyaksikan pertandingan langsung di arena.</p>
+
+        <form id="ticketOrderForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="buyerNameInput">Nama Lengkap Pembeli *</label>
+              <input
+                type="text"
+                id="buyerNameInput"
+                class="form-control"
+                placeholder="Nama sesuai identitas"
+              >
+              <small class="error-text" id="errBuyerName"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="buyerEmailInput">Email *</label>
+              <input
+                type="email"
+                id="buyerEmailInput"
+                class="form-control"
+                placeholder="nama@email.com"
+              >
+              <small class="error-text" id="errBuyerEmail"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticketTypeSelect">Kategori Tiket *</label>
+              <select id="ticketTypeSelect" class="form-control">
+                <option value="Reguler Spectator" data-price="40000">Reguler Spectator - Rp 40.000</option>
+                <option value="VIP Arena Pass" data-price="100000">VIP Arena Pass - Rp 100.000</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ticketQtyInput">Jumlah Tiket (1 - 10) *</label>
+              <input
+                type="number"
+                id="ticketQtyInput"
+                class="form-control"
+                min="1"
+                max="10"
+                value="1"
+              >
+              <small class="error-text" id="errTicketQty"></small>
+            </div>
+          </div>
+
+          <div class="ticket-total-box">
+            <span>Total Pembayaran</span>
+            <strong id="ticketTotalDisplay">Rp 35.000</strong>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Pesan Tiket</button>
+        </form>
+
+        <!-- Riwayat Tiket Tersimpan -->
+        <div class="ticket-history-box">
+          <h4>Tiket Terpesan di Perangkat Ini</h4>
+          <div id="ticketHistoryList" class="ticket-history-list">
+            <p class="empty-note">Belum ada tiket yang dipesan.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Semantic HTML -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 RATU ARENA E-Sport Management. Seluruh Hak Cipta Dilindungi.</p>
+      <p class="footer-sub">Pendaftaran tim & pesanan tiket tersimpan otomatis di localStorage.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
