@@ -7,7 +7,7 @@ const gameDivisions = [
     prizePool: "Rp 10.000.000",
     maxSlots: 20,
     date: "12 Desember 2026",
-    image: "../images/MobileLegend.jpeg"
+    image: "images/MobileLegend.jpeg"
   },
   {
     id: "valorant",
@@ -16,7 +16,7 @@ const gameDivisions = [
     prizePool: "Rp 12.000.000",
     maxSlots: 20,
     date: "13 Desember 2026",
-    image: "../images/VALORANT.jpeg"
+    image: "images/VALORANT.jpeg"
   },
   {
     id: "pubgm",
@@ -25,7 +25,7 @@ const gameDivisions = [
     prizePool: "Rp 8.000.000",
     maxSlots: 20,
     date: "14 Desember 2026",
-    image: "../images/PUBG.jpeg"
+    image: "images/PUBG.jpeg"
   }
 ];
 
