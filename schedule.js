@@ -1132,12 +1132,33 @@ function initDynamicSchedulePage() {
     trigger.setAttribute("aria-expanded", String(!isOpen));
   });
 
-  document.querySelectorAll("[data-game], .filter-game-btn, .game-filter").forEach((btn) => {
+    const gameButtons = Array.from(
+    document.querySelectorAll("[data-game], .filter-game-btn, .game-filter")
+  );
+
+  function syncGameButtons(activeBtn) {
+    gameButtons.forEach((b) => {
+      const isActive = b === activeBtn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  gameButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       currentGameFilter = (btn.dataset.game || btn.textContent || "ALL").trim();
+      syncGameButtons(btn);
       renderDynamicSchedule(currentGameFilter, currentStatusFilter);
     });
   });
+
+  // Sinkronkan tombol aktif saat pertama kali halaman dimuat
+  const initialActiveBtn =
+    gameButtons.find((b) => b.classList.contains("active")) || gameButtons[0];
+  if (initialActiveBtn) {
+    syncGameButtons(initialActiveBtn);
+  }
+
 
   const statusSelect =
     document.getElementById("statusFilter") ||
